@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Protein Tracker</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        <h2>My Protein Tracker</h2>
+    </div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#protein-guide">Protein Guide</a>
+        <a href="#food-entry">Add Food</a>
+        <a href="#food-history">Food History</a>
+    </nav>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <!-- PAGE TITLE -->
+    <section class="welcome-section">
+
+        <h1>Daily Protein Monitoring</h1>
+
+        <p>
+            Track your daily protein intake and monitor
+            your nutrition progress.
+        </p>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="dashboard">
+
+        <h2>Today's Overview</h2>
+
+        <div class="dashboard-cards">
+
+            <!-- TOTAL PROTEIN -->
+            <div class="card">
+
+                <h3>Protein Consumed</h3>
+
+                <p class="card-value">
+                    <span id="total-protein">0</span> g
+                </p>
+
+                <p>Today's total protein intake</p>
+
+            </div>
+
+
+            <!-- DAILY TARGET -->
+            <div class="card">
+
+                <h3>Daily Protein Goal</h3>
+
+                <p class="card-value">
+                    <span id="protein-goal">0</span> g
+                </p>
+
+                <p>Your daily protein target</p>
+
+            </div>
+
+
+            <!-- REMAINING PROTEIN -->
+            <div class="card">
+
+                <h3>Remaining Protein</h3>
+
+                <p class="card-value">
+                    <span id="remaining-protein">0</span> g
+                </p>
+
+                <p>Protein remaining for today</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-section">
+
+            <h3>Daily Progress</h3>
+
+            <div class="progress-bar">
+
+                <div
+                        id="progress-fill"
+                        class="progress-fill">
+                </div>
+
+            </div>
+
+            <p>
+                <span id="progress-percentage">0</span>%
+                completed
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROTEIN FOOD GUIDE -->
+    <section class="protein-guide" id="protein-guide">
+
+        <h2>Protein Food Guide</h2>
+
+        <p class="guide-description">
+            Check the estimated protein content of common foods
+            before adding them to your tracker.
+        </p>
+
+        <div class="protein-food-grid">
+
+            <div class="protein-food">
+                <h3>🥚 Boiled Egg</h3>
+                <p>1 large egg</p>
+                <strong>6g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🍗 Chicken Breast</h3>
+                <p>100g, cooked</p>
+                <strong>31g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🐟 Tuna</h3>
+                <p>100g, cooked</p>
+                <strong>25g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🐟 Tilapia</h3>
+                <p>100g, cooked</p>
+                <strong>26g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🐟 Sardines</h3>
+                <p>1 small can (about 100g)</p>
+                <strong>20–25g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🥛 Milk</h3>
+                <p>1 cup (240ml)</p>
+                <strong>8g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🥣 Greek Yogurt</h3>
+                <p>170g</p>
+                <strong>17g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🫘 Cooked Lentils</h3>
+                <p>1 cup</p>
+                <strong>18g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🥜 Peanut Butter</h3>
+                <p>2 tablespoons</p>
+                <strong>7g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>Tofu</h3>
+                <p>100g</p>
+                <strong>8–15g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🥩 Beef</h3>
+                <p>100g, cooked</p>
+                <strong>26g protein</strong>
+            </div>
+
+            <div class="protein-food">
+                <h3>🍤 Shrimp</h3>
+                <p>100g, cooked</p>
+                <strong>24g protein</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY PROTEIN GOAL -->
+    <section class="goal-section">
+
+        <h2>Set Your Daily Protein Goal</h2>
+
+        <form id="goal-form">
+
+            <label for="daily-goal">
+                Daily Protein Target (grams)
+            </label>
+
+            <input
+                    type="number"
+                    id="daily-goal"
+                    min="1"
+                    step="1"
+                    placeholder="Enter your daily protein goal"
+                    required>
+
+            <button type="submit">
+                Save Goal
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ADD FOOD -->
+    <section id="food-entry" class="food-section">
+
+        <h2>Add Food Intake</h2>
+
+        <p>
+            Enter the food you consumed and its protein content.
+        </p>
+
+        <form id="food-form">
+
+            <!-- FOOD NAME -->
+            <div class="form-group">
+
+                <label for="food-name">
+                    Food Name
+                </label>
+
+                <input
+                        type="text"
+                        id="food-name"
+                        placeholder="Example: Boiled Eggs"
+                        required>
+
+            </div>
+
+
+            <!-- PROTEIN CONTENT -->
+            <div class="form-group">
+
+                <label for="protein-content">
+                    Protein per Serving (grams)
+                </label>
+
+                <input
+                        type="number"
+                        id="protein-content"
+                        min="0"
+                        step="0.1"
+                        placeholder="Example: 6"
+                        required>
+
+            </div>
+
+
+            <!-- SERVINGS -->
+            <div class="form-group">
+
+                <label for="servings">
+                    Number of Servings
+                </label>
+
+                <input
+                        type="number"
+                        id="servings"
+                        min="0.1"
+                        step="0.1"
+                        value="1"
+                        required>
+
+            </div>
+
+
+            <!-- DATE -->
+            <div class="form-group">
+
+                <label for="food-date">
+                    Date Consumed
+                </label>
+
+                <input
+                        type="date"
+                        id="food-date"
+                        required>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+            <button type="submit">
+                Add Food
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOD HISTORY -->
+    <section id="food-history" class="history-section">
+
+        <h2>Food Intake History</h2>
+
+        <p>
+            Monitor the food you have consumed.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Food Name</th>
+                    <th>Protein per Serving</th>
+                    <th>Servings</th>
+                    <th>Total Protein</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="food-list">
+                <!-- Food entries will appear here -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEEKLY SUMMARY -->
+    <section class="weekly-section">
+
+        <h2>Weekly Protein Summary</h2>
+
+        <p>
+            Review your protein consumption over the past seven days.
+        </p>
+
+        <div id="weekly-summary">
+            <!-- Weekly summary will appear here -->
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <p>
+        &copy; 2026 My Protein Tracker.
+        Personal Nutrition Monitoring.
+    </p>
+
+</footer>
+
+</body>
+
+</html>
